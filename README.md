@@ -11,6 +11,7 @@ Eric作品集/
 ├── assets/
 │   ├── style.css     版面樣式
 │   └── app.js        網站功能（輪播、排版、全螢幕看圖）
+├── tools/            整理照片、產生獨立網頁的小工具（見 CLAUDE.md）
 ├── s/                每個系列的獨立網頁（自動產生，給 Google 搜尋和分享預覽用，不用改）
 └── photos/           網頁版照片（已壓縮，JPG 和 WebP 各一份；網頁優先用 WebP）
     ├── hero/         首頁開場輪播（橫圖）
@@ -48,3 +49,13 @@ Eric作品集/
 ## 上線
 
 推到 GitHub 的 `<帳號>.github.io` repository，開啟 GitHub Pages，網址就是 `https://<帳號>.github.io`。
+
+## 用 Claude Code 繼續改
+
+在 Claude 桌面版的 **Code** 分頁打開這個資料夾。`CLAUDE.md` 寫了網站的結構、`content.js` 的格式和常見流程，Claude Code 會自動先讀它。
+
+工具（需要 Python，第一次先執行 `pip install pillow`）：
+- `python tools/process_photos.py 系列/單張`：處理新照片（壓縮、WebP、縮圖、讀參數），印出要貼進 content.js 的清單
+- `python tools/build_pages.py`：重新產生各旅程的獨立網頁、分享預覽圖、sitemap
+- `python tools/check.py`：檢查有沒有缺照片、缺簡述
+- `python tools/build_map.py`：地圖要涵蓋新區域時才用

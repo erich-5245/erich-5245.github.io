@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "site",
+      "runtimeExecutable": "py",
+      "runtimeArgs": ["-m", "http.server", "8000"],
+      "port": 8000
+    },
+    {
+      "name": "demo",
+      "runtimeExecutable": "py",
+      "runtimeArgs": ["-m", "http.server", "8001", "-d", "C:/Users/User/AppData/Local/Temp/claude/dbfc7f779cc257b8/6c725118-717e-4ae8-81b8-d73a772a5192/scratchpad"],
+      "port": 8001
+    }
+  ]
+}

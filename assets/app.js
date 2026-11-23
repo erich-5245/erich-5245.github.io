@@ -8,12 +8,12 @@ try{L=localStorage.getItem('lang')||'zh'}catch(e){}
 const UI={
   films:{zh:'影像作品',en:'Films'},photo:{zh:'攝影',en:'Photography'},exp:{zh:'經歷',en:'Experience'},contact:{zh:'聯絡',en:'Contact'},
   seriesH:{zh:'系列',en:'Series'},singles:{zh:'單張精選',en:'Selected singles'},
-  cities:{zh:'城市系列',en:'City series'},citiesLink:{zh:'城市系列 →',en:'City series →'},seriesNav:{zh:'系列',en:'Series'},looseSub:{zh:'不屬於任何城市的單張作品',en:'Photographs outside the city series'},
+  cities:{zh:'旅程系列',en:'Travel series'},citiesLink:{zh:'旅程系列 →',en:'Travel series →'},seriesNav:{zh:'系列',en:'Series'},looseSub:{zh:'不屬於任何旅程的單張作品',en:'Photographs outside the travel series'},
   from:{zh:'出自',en:'From'},seriesSuffix:{zh:'系列',en:' series'},works:{zh:'影像作品',en:'Works'},about:{zh:'關於',en:'About'},watchYt:{zh:'在 YouTube 觀看 ↗',en:'Watch on YouTube ↗'},inSeries:{zh:'收錄於',en:'Part of'},film:{zh:'影片',en:'Film'},
   scroll:{zh:'往下看作品',en:'Scroll for work'},hint:{zh:'點右側下一張・按住暫停',en:'Tap right for next · hold to pause'},
-  back:{zh:'← 回首頁',en:'← Home'},backAll:{zh:'← 城市系列',en:'← City series'},next:{zh:'下一個系列',en:'Next series'},
-  allTitle:{zh:'城市系列',en:'City series'},allSub:{zh:'按旅程整理的攝影系列，一趟一組。',en:'Photo series, one per trip.'},
-  photos:{zh:'張',en:'photos'},add:{zh:'＋ 新增城市',en:'+ Add a city'},addSub:{zh:'多開一個資料夾就會出現',en:'Add a folder and it appears'},
+  back:{zh:'← 回首頁',en:'← Home'},backAll:{zh:'← 旅程系列',en:'← Travel series'},next:{zh:'下一個系列',en:'Next series'},
+  allTitle:{zh:'旅程系列',en:'Travel series'},allSub:{zh:'按旅程整理的攝影系列，一趟一組。',en:'Photo series, one per trip.'},
+  photos:{zh:'張',en:'photos'},add:{zh:'＋ 新增旅程',en:'+ Add a trip'},addSub:{zh:'多開一個資料夾就會出現',en:'Add a folder and it appears'},
   sintro:{zh:'〔這個系列的介紹：什麼時候去、拍了什麼、想留下什麼。〕',en:'[Series introduction: when, what, why.]'},
   year:{zh:'年份',en:'Year'},runtime:{zh:'片長',en:'Runtime'},role:{zh:'擔任',en:'Role'},awards:{zh:'得獎',en:'Awards'},
   statement:{zh:'創作理念',en:'Statement'},watch:{zh:'YouTube／Vimeo 影片位置',en:'YouTube / Vimeo video'},stills:{zh:'劇照',en:'Stills'},
@@ -55,8 +55,25 @@ function nav(solid){
       <a class="sec" href="#about">${T(UI.about)}</a>
       <button class="sec" data-go="contact">${T(UI.contact)}</button>
       <button class="lang" id="lang">${L==='zh'?'EN':'中'}</button>
+      <button class="menu" id="menu" aria-haspopup="dialog">${L==='zh'?'選單':'Menu'}</button>
     </div></div></header>`;
 }
+/* 手機選單：窄螢幕上方的連結藏起來，改成點「選單」打開全螢幕清單 */
+function openMenu(){
+  closeMenu();const h=route(),d=document.createElement('div');d.className='mnav';d.id='mnav';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
+  const it=(attr,zh,en,on)=>`<${attr[0]==='#'?`a href="${attr}"`:`button data-go="${attr}"`} class="${on?'on':''}">${zh}<em>${en}</em></${attr[0]==='#'?'a':'button'}>`;
+  d.innerHTML=`<div class="mtop"><a class="brand" href="#home">${C.name.en}</a><button class="x" aria-label="Close">×</button></div><nav>
+    ${it('works',T(UI.works),'Works')}${it('photo',L==='zh'?'精選':'Selected','Selected')}
+    ${it('#series',T(UI.cities),'Series',h==='series'||h.startsWith('s-'))}${it('#about',T(UI.about),'About',h==='about')}${it('contact',T(UI.contact),'Contact')}</nav>`;
+  document.body.appendChild(d);document.documentElement.style.overflow='hidden';d.querySelector('.x').focus();
+}
+function closeMenu(){const d=document.getElementById('mnav');if(d){d.remove();document.documentElement.style.overflow=''}}
+document.addEventListener('click',e=>{
+  if(e.target.closest('#menu')){openMenu();return}
+  if(e.target.closest('#mnav')&&(e.target.closest('a,[data-go],.x')||e.target.id==='mnav'))closeMenu();
+},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
+addEventListener('resize',()=>{if(innerWidth>640)closeMenu()});
 function seriesCard(s){
   return `<a class="scard" href="#s-${s.id}">${ph('',thumb(coverOf(s)),null,T(s.name))}
     <div class="meta"><span><span class="nm">${s.name.zh}</span></span><span class="en">${s.name.en}</span></div>
@@ -172,7 +189,7 @@ function aboutPage(){
 function allPage(){
   return `${nav(true)}<div class="wrap">
     <a class="back" href="#home">${T(UI.back)}</a>
-    <div class="ptitle"><h1>${T(UI.allTitle)}<em>${L==='zh'?'City series':''}</em></h1><p>${T(UI.allSub)}</p></div>
+    <div class="ptitle"><h1>${T(UI.allTitle)}<em>${L==='zh'?'Travel series':''}</em></h1><p>${T(UI.allSub)}</p></div>
     ${mapBlock()}
     <div class="sechead" style="margin-top:64px"><h3 style="font-size:30px">${L==='zh'?'Series<small>系列</small>':'Series'}</h3><span class="mono">${cities().length} ${L==='zh'?'個系列':'series'}</span></div>
     <div class="series">${cities().map(seriesCard).join('')}</div>
@@ -440,7 +457,7 @@ function render(){
   else if(h==='series')html=allPage();
   else if(h==='about')html=aboutPage();
   else html=home();
-  closeLb();
+  closeLb();closeMenu();
   if(raf){cancelAnimationFrame(raf);raf=0}
   document.getElementById('app').innerHTML=html;
   document.documentElement.lang=L==='zh'?'zh-Hant':'en';

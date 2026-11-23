@@ -11,3 +11,7 @@ desktop.ini
 
 # 交給 Claude 處理用的原始素材
 /影片縮圖.png
+
+# 工具的暫存檔
+tools/.cache/
+__pycache__/

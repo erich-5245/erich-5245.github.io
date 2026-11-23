@@ -77,7 +77,7 @@ const C = {
       ] }
   ],
 
-  /* ---------- 精選（可以和城市系列重複） ----------
+  /* ---------- 精選（可以和旅程系列重複） ----------
      file：photos/ 之後的路徑；直接指向系列裡的照片，不用另存一份
      from：這張也在哪個系列（填系列的 id，沒有就刪掉這格）
      w、h、exif：程式自動填的尺寸和參數 */
@@ -500,7 +500,7 @@ const C = {
           ] }
       ] },
     { id: 'singles', kind: 'singles', name: { zh: '單張', en: 'Singles' }, cover: 'r0006865.jpg',
-      intro: { zh: '不屬於任何城市、但想留下的照片。', en: 'Photographs outside the city series.' },
+      intro: { zh: '不屬於任何旅程、但想留下的照片。', en: 'Photographs outside the travel series.' },
       photos: [
         { file: 'img_5850.jpg', caption: { zh: '捷運車廂裡的吊環', en: 'Hand straps in an MRT car' }, w: 2000, h: 1333, exif: {"camera": "Canon EOS 700D", "focal": "55mm", "aperture": "f/5.6", "shutter": "1/100s", "iso": "400"} },
         { file: 'img_5989.jpg', caption: { zh: '球場上的投打對決', en: 'Pitcher versus batter' }, w: 2000, h: 1123, exif: {"camera": "Canon EOS 700D", "focal": "250mm", "aperture": "f/5.6", "shutter": "1/400s", "iso": "5000"} },
