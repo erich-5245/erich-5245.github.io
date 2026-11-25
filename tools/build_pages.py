@@ -1,6 +1,7 @@
 """依 content.js 重新產生：
   s/<旅程代號>/index.html   每個旅程的獨立網頁（Google 收錄、分享到 LINE/IG 時的標題和預覽圖）
   s/<舊城市代號>/index.html 舊網址轉到新旅程的對應章節（例如 s/busan/ → 大邱・釜山・慶州 的釜山章）
+  about/index.html  series/index.html  關於、旅程系列總覽的獨立網頁
   photos/og/<代號>.jpg      分享預覽圖（1200×630，從封面裁切）
   sitemap.xml
 
@@ -20,6 +21,26 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from contentjs import load_content, ROOT
 
 BASE = 'https://erich-5245.github.io/'
+
+
+def page(idx, base, title, desc, url, og, noscript, start):
+    """拿 index.html 當底，換掉標題、說明、分享預覽，並告訴 app.js 一打開要顯示哪一頁"""
+    h = idx.replace('<head>\n<meta charset="utf-8">', f'<head>\n<meta charset="utf-8">\n<base href="{base}">', 1)
+    h = h.replace('<title>Eric Hung｜攝影作品集</title>', f'<title>{html.escape(title)}</title>')
+    for pat, val in [(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{html.escape(desc)}">'),
+                     (r'<meta property="og:title" content="[^"]*">', f'<meta property="og:title" content="{html.escape(title)}">'),
+                     (r'<meta property="og:description" content="[^"]*">', f'<meta property="og:description" content="{html.escape(desc)}">'),
+                     (r'<meta property="og:url" content="[^"]*">', f'<meta property="og:url" content="{url}">'),
+                     (r'<meta property="og:image" content="[^"]*">', f'<meta property="og:image" content="{BASE}{og}">'),
+                     (r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="{url}">')]:
+        h = re.sub(pat, lambda m, v=val: v, h)
+    return h.replace('<div id="app"></div>',
+                     f'<div id="app"><noscript>{noscript}</noscript></div>\n<script>window.START="{start}"</script>', 1)
+
+
+def write(rel, text):
+    d = ROOT / rel; d.mkdir(parents=True, exist_ok=True)
+    (d / 'index.html').write_text(text, encoding='utf-8')
 
 
 def main():
@@ -48,20 +69,9 @@ def main():
         meta = ' · '.join(x for x in [s.get('year', ''), f"{len(s['photos'])} 張照片"] if x)
         desc = f"{intro}{'' if intro.endswith(('。', '！', '？')) else '。'}{meta}。"
         url = f'{BASE}s/{sid}/'
-        h = idx.replace('<head>\n<meta charset="utf-8">', '<head>\n<meta charset="utf-8">\n<base href="../../">', 1)
-        h = h.replace('<title>Eric Hung｜攝影作品集</title>', f'<title>{html.escape(title)}</title>')
-        for pat, val in [(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{html.escape(desc)}">'),
-                         (r'<meta property="og:title" content="[^"]*">', f'<meta property="og:title" content="{html.escape(title)}">'),
-                         (r'<meta property="og:description" content="[^"]*">', f'<meta property="og:description" content="{html.escape(desc)}">'),
-                         (r'<meta property="og:url" content="[^"]*">', f'<meta property="og:url" content="{url}">'),
-                         (r'<meta property="og:image" content="[^"]*">', f'<meta property="og:image" content="{BASE}{og}">'),
-                         (r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="{url}">')]:
-            h = re.sub(pat, lambda m, v=val: v, h)
         caps = ''.join(f"<li>{html.escape(p['caption']['zh'])}</li>" for p in s['photos'] if p.get('caption'))
-        h = h.replace('<div id="app"></div>',
-                      f'<div id="app"><noscript><h1>{html.escape(zh)} {html.escape(en)}</h1><p>{html.escape(intro)}</p><ul>{caps}</ul></noscript></div>\n<script>window.START="s-{sid}"</script>', 1)
-        d = ROOT / 's' / sid; d.mkdir(parents=True, exist_ok=True)
-        (d / 'index.html').write_text(h, encoding='utf-8')
+        write(f's/{sid}', page(idx, '../../', title, desc, url, og,
+                               f'<h1>{html.escape(zh)} {html.escape(en)}</h1><p>{html.escape(intro)}</p><ul>{caps}</ul>', f's-{sid}'))
         urls.append(url)
         print('  ✓', f's/{sid}/', title)
     for old, new in alias.items():
@@ -70,6 +80,24 @@ def main():
 <link rel="canonical" href="{BASE}s/{new}/"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=../../#s-{old}">
 <script>location.replace('../../'+(location.protocol==='file:'?'index.html':'')+'#s-{old}')</script></head><body><a href="../../#s-{old}">→</a></body></html>''', encoding='utf-8')
         print('  ↪', f's/{old}/ → s/{new}/')
+    # 關於
+    t = lambda o: (o or {}).get('zh', '') if isinstance(o, dict) else (o or '')
+    name = f"{C['name']['zh']} {C['name']['en']}"
+    awards = ''.join(f"<li>{html.escape(v['year'])} {html.escape(t(v['contest']))} {html.escape(t(v['award']))}《{html.escape(t(v['title']))}》</li>"
+                     for w in C['works'] for v in w['versions'])
+    exp = ''.join(f"<li>{html.escape(e['time'])} {html.escape(t(e['title']))}</li>" for e in C['experience'])
+    url = f'{BASE}about/'
+    write('about', page(idx, '../', f'關於 {name}｜Eric Hung 攝影作品集', t(C['about']), url, 'photos/og.jpg',
+                        f'<h1>{html.escape(name)}</h1><p>{html.escape(t(C["about"]))}</p><h2>獲獎</h2><ul>{awards}</ul><h2>經歷</h2><ul>{exp}</ul>', 'about'))
+    urls.append(url); print('  ✓ about/')
+    # 旅程系列總覽
+    trips = [s for s in C['series'] if s.get('kind') != 'singles']
+    li = ''.join(f"<li><a href=\"s/{s['id']}/\">{html.escape(s['name']['zh'])} {html.escape(s['name']['en'])}</a> {html.escape(s.get('year', ''))}</li>" for s in C['series'])
+    url = f'{BASE}series/'
+    write('series', page(idx, '../', '旅程系列 · Travel series｜Eric Hung 攝影作品集',
+                         f'洪翊宸 Eric Hung 的旅程攝影：{"、".join(s["name"]["zh"] for s in trips)}，共 {len(trips)} 趟旅程，附足跡地圖。', url, 'photos/og.jpg',
+                         f'<h1>旅程系列 Travel series</h1><ul>{li}</ul>', 'series'))
+    urls.append(url); print('  ✓ series/')
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + \
          ''.join(f'  <url><loc>{u}</loc><lastmod>{date.today()}</lastmod></url>\n' for u in urls) + '</urlset>\n'
     (ROOT / 'sitemap.xml').write_text(sm, encoding='utf-8')

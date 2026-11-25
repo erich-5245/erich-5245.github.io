@@ -6,19 +6,16 @@ try{L=localStorage.getItem('lang')||'zh'}catch(e){}
 
 
 const UI={
-  films:{zh:'影像作品',en:'Films'},photo:{zh:'攝影',en:'Photography'},exp:{zh:'經歷',en:'Experience'},contact:{zh:'聯絡',en:'Contact'},
-  seriesH:{zh:'系列',en:'Series'},singles:{zh:'單張精選',en:'Selected singles'},
+  photo:{zh:'攝影',en:'Photography'},contact:{zh:'聯絡',en:'Contact'},
   cities:{zh:'旅程系列',en:'Travel series'},citiesLink:{zh:'旅程系列 →',en:'Travel series →'},seriesNav:{zh:'系列',en:'Series'},looseSub:{zh:'不屬於任何旅程的單張作品',en:'Photographs outside the travel series'},
   from:{zh:'出自',en:'From'},seriesSuffix:{zh:'系列',en:' series'},works:{zh:'影像作品',en:'Works'},about:{zh:'關於',en:'About'},watchYt:{zh:'在 YouTube 觀看 ↗',en:'Watch on YouTube ↗'},inSeries:{zh:'收錄於',en:'Part of'},film:{zh:'影片',en:'Film'},
   scroll:{zh:'往下看作品',en:'Scroll for work'},hint:{zh:'點右側下一張・按住暫停',en:'Tap right for next · hold to pause'},
   back:{zh:'← 回首頁',en:'← Home'},backAll:{zh:'← 旅程系列',en:'← Travel series'},next:{zh:'下一個系列',en:'Next series'},
   allTitle:{zh:'旅程系列',en:'Travel series'},allSub:{zh:'按旅程整理的攝影系列，一趟一組。',en:'Photo series, one per trip.'},
-  photos:{zh:'張',en:'photos'},add:{zh:'＋ 新增旅程',en:'+ Add a trip'},addSub:{zh:'多開一個資料夾就會出現',en:'Add a folder and it appears'},
+  photos:{zh:'張',en:'photos'},
   sintro:{zh:'〔這個系列的介紹：什麼時候去、拍了什麼、想留下什麼。〕',en:'[Series introduction: when, what, why.]'},
-  year:{zh:'年份',en:'Year'},runtime:{zh:'片長',en:'Runtime'},role:{zh:'擔任',en:'Role'},awards:{zh:'得獎',en:'Awards'},
-  statement:{zh:'創作理念',en:'Statement'},watch:{zh:'YouTube／Vimeo 影片位置',en:'YouTube / Vimeo video'},stills:{zh:'劇照',en:'Stills'},
+  year:{zh:'年份',en:'Year'},awards:{zh:'得獎',en:'Awards'},
   email:{zh:'Email',en:'Email'},ig:{zh:'Instagram',en:'Instagram'},copy:{zh:'複製',en:'Copy'},copied:{zh:'已複製',en:'Copied'},
-  legend:{zh:'這是框架預覽。<b>〔金色括號〕</b>是要填的文字，灰色方塊是照片位置，左下角標著檔案要放哪。',en:'Framework preview. <b>[Gold brackets]</b> are text to fill; grey boxes are photo slots labelled with their file path.'}
 };
 const tones=['#232326','#29292c','#1f1f21','#2d2c2a','#262628','#222224'];
 /* 網頁用 WebP（檔案小約四成）；找不到 WebP 時自動退回 JPG */
@@ -103,7 +100,7 @@ function workBlock(w){
 function home(){
   return `<div class="hero" id="hero">
       <div class="bars">${C.hero.map((_,i)=>`<div class="bar"><i id="b${i}"></i></div>`).join('')}</div>
-      ${C.hero.map((h,i)=>`<div class="slide" id="sl${i}">${ph('',`photos/${h.file}`)}</div>`).join('')}
+      ${C.hero.map((h,i)=>`<div class="slide" id="sl${i}">${heroImg(`photos/${h.file}`,i)}</div>`).join('')}
       <div class="shade"></div>
       ${nav(false)}
       <div class="hint mono">${T(UI.hint)}</div>
@@ -131,7 +128,7 @@ function home(){
         <div class="sechead"><h3>${L==='zh'?'Contact<small>聯絡</small>':'Contact'}</h3></div>
         ${contactBlock()}
       </section>
-      <footer class="mono">© 2026 ${T(C.name)}</footer>
+      <footer class="mono">© ${new Date().getFullYear()} ${T(C.name)}</footer>
     </div>`;
 }
 function chaptersBlock(s){
@@ -162,7 +159,7 @@ function seriesPage(id){
         <div><span class="label">${T(UI.film)}</span><h4 style="font-family:var(--f-zh-title);font-size:22px;letter-spacing:.08em;margin:6px 0">${f(T(fm.title))}</h4><div class="mono">${f(fm.year)} · ${f(fm.runtime)}</div><p class="watchyt" style="margin:12px 0 0;font-size:13px">${T(UI.watchYt)}</p></div></a>`).join('')}
       ${chaptersBlock(s)}
       <a class="nextlink" href="#s-${nx.id}"><span><span class="label">${T(UI.next)}</span><br><span class="nm">${nx.name.zh}</span> <span class="mono">${nx.name.en}</span></span><span style="font-size:28px">→</span></a>
-      <footer class="mono">© 2026 ${T(C.name)}</footer>
+      <footer class="mono">© ${new Date().getFullYear()} ${T(C.name)}</footer>
     </div></div>`;
 }
 function contactBlock(){
@@ -185,7 +182,7 @@ function aboutPage(){
         <div class="sechead" style="margin:56px 0 0" id="about-contact"><h3 style="font-size:30px">${L==='zh'?'Contact<small>聯絡</small>':'Contact'}</h3></div>
         ${contactBlock()}
       </div></div>
-    <footer class="mono">© 2026 ${T(C.name)}</footer></div>`;
+    <footer class="mono">© ${new Date().getFullYear()} ${T(C.name)}</footer></div>`;
 }
 function allPage(){
   return `${nav(true)}<div class="wrap">
@@ -195,7 +192,7 @@ function allPage(){
     <div class="sechead" style="margin-top:64px"><h3 style="font-size:30px">${L==='zh'?'Series<small>系列</small>':'Series'}</h3><span class="mono">${cities().length} ${L==='zh'?'個系列':'series'}</span></div>
     <div class="series">${cities().map(seriesCard).join('')}</div>
     ${C.series.filter(isLoose).map(s=>`<div class="sechead" style="margin-top:72px"><h3 style="font-size:30px">${L==='zh'?'Singles<small>單張</small>':'Singles'}</h3><span class="mono">${T(UI.looseSub)}</span></div><div class="series">${seriesCard(s)}</div>`).join('')}
-    <footer class="mono">© 2026 ${T(C.name)}</footer></div>`;
+    <footer class="mono">© ${new Date().getFullYear()} ${T(C.name)}</footer></div>`;
 }
 
 
@@ -318,8 +315,12 @@ function layoutMasonry(){
 let rz;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{layoutMasonry();reveal(false)},120)});
 /* hero slideshow */
 let cur=0,t=0,paused=false,last=0,raf=0;const D=5000;
+/* 首頁輪播：一開始只下載第一張（優先），其他張輪到前一張才開始下載 */
+const heroImg=(path,i)=>`<div class="ph" data-path="${path}"><img ${i?'data-src':'src'}="${WP(path)}" alt="" decoding="async"${i?'':' fetchpriority="high"'} ${FB}></div>`;
+function heroLoad(j){const im=document.querySelector(`#sl${(j+C.hero.length)%C.hero.length} img[data-src]`);if(im){im.src=im.dataset.src;im.removeAttribute('data-src')}}
 function showSlide(i){
-  const n=C.hero.length;cur=(i+n)%n;t=0;
+  const n=C.hero.length;cur=(i+n)%n;t=0;heroLoad(cur);
+  {const k=cur+1,im=document.querySelector(`#sl${cur} img`);if(!im||im.complete)heroLoad(k);else{im.addEventListener('load',()=>heroLoad(k),{once:true});im.addEventListener('error',()=>heroLoad(k),{once:true})}}
   for(let j=0;j<n;j++){const s=document.getElementById('sl'+j),b=document.getElementById('b'+j);if(!s)return;s.classList.toggle('on',j===cur);b.style.width=j<cur?'100%':'0'}
   document.getElementById('capT').innerHTML=f(T(C.hero[cur].title));
   document.getElementById('capS').innerHTML=f(T(C.hero[cur].sub));

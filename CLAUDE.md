@@ -18,6 +18,7 @@ assets/app.js           全部功能：路由、版面、看大圖、足跡地�
 assets/style.css        樣式（黑底極簡；朱印紅 --red 是主要強調色，金色 --gold 只給得獎和地圖上的台灣；照片卡片圓角 --r，按鈕標籤膠囊形）
 assets/map.js           足跡地圖的陸地輪廓，tools/build_map.py 產生，不要手改
 s/<代號>/index.html     每個旅程的獨立網頁（SEO、分享預覽），tools/build_pages.py 產生，不要手改
+about/ series/          「關於」「旅程系列總覽」的獨立網頁，同樣由 build_pages.py 產生，不要手改
 photos/                 網頁版照片（JPG + 同名 WebP），見下方「照片」
 tools/                  Python 小工具（需要 pip install pillow）
 sitemap.xml robots.txt  給 Google；sitemap 由 build_pages.py 產生
@@ -81,7 +82,8 @@ google190e13b291395c2e.html  Google Search Console 驗證檔，**不能刪**
 4. `python tools/build_pages.py`（產生 `s/<代號>/`、分享預覽圖、sitemap）
 5. `python tools/check.py`
 
-**改了旅程名稱、封面、介紹** → 跑 `python tools/build_pages.py`。只改簡述不用。
+**改了旅程名稱、封面、介紹、關於頁文字、得獎或經歷** → 跑 `python tools/build_pages.py`。只改簡述不用。
+- 它每次都會重新壓 `photos/og/*.jpg`，換過封面的才需要上傳；其他沒換封面的可以用 `git checkout -- photos/og/<代號>.jpg` 還原，避免多傳一堆沒變的圖。
 
 ## 測試
 - Windows 上指令可能是 `py` 而不是 `python`（例如 `py tools/check.py`）。第一次用工具前先 `pip install pillow`（或 `py -m pip install pillow`）。
