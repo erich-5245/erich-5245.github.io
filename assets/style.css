@@ -7,7 +7,10 @@
   --paper:#ecebe7;
   --mute:#8d8c88;
   --dim:#5c5b58;
-  --gold:#c8a96a;
+  --gold:#c8a96a;      /* 金：只給得獎、台灣（家） */
+  --red:#d4502f;       /* 朱印紅：目前位置、日期、地圖路線、可以點的地方 */
+  --red-soft:rgba(212,80,47,.2);
+  --r:12px;            /* 照片和卡片的圓角 */
   --f-display:"Instrument Serif","Noto Serif TC",Georgia,serif;
   --f-zh-title:"Noto Serif TC","Songti TC",serif;
   --f-body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
@@ -18,7 +21,7 @@
 body{background:var(--ink);color:var(--paper);font-family:var(--f-body);font-weight:300;font-size:15px;line-height:1.75;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
-:focus-visible{outline:1px solid var(--gold);outline-offset:3px}
+:focus-visible{outline:1px solid var(--red);outline-offset:3px}
 .wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .mono{font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;color:var(--mute)}
 .label{font-family:var(--f-mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
@@ -47,7 +50,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 .mnav nav>*{display:flex;justify-content:space-between;align-items:baseline;width:100%;text-align:left;padding:16px 0;border-bottom:1px solid var(--line);font-family:var(--f-zh-title);font-size:26px;letter-spacing:.12em}
 .mnav nav>*:first-child{border-top:1px solid var(--line)}
 .mnav nav em{font-family:var(--f-display);font-size:17px;color:var(--mute);letter-spacing:.02em}
-.mnav nav .on{color:var(--gold)}
+.mnav nav .on{color:var(--red)}
 @keyframes mnav-in{from{opacity:0}}
 @media (prefers-reduced-motion:reduce){.mnav{animation:none}}
 
@@ -142,7 +145,7 @@ footer{padding-block:80px 40px;color:var(--dim)}
 @media (max-width:760px){.ptitle{grid-template-columns:minmax(0,1fr);gap:20px}}
 .nextlink{display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:1px solid var(--line);margin-top:60px;padding-block:32px;width:100%;text-align:left}
 .nextlink .nm{font-family:var(--f-zh-title);font-size:clamp(26px,4vw,40px);letter-spacing:.08em}
-.nextlink:hover .nm{color:var(--gold)}
+.nextlink:hover .nm{color:var(--red)}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding-block:20px;margin-block:8px 44px}
 .facts div span{display:block}
 .player{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px}
@@ -192,7 +195,7 @@ footer{padding-block:80px 40px;color:var(--dim)}
 .herolink .label{font-size:10px}
 .seclink{font-size:13px;color:var(--mute);border-bottom:1px solid var(--line);padding-bottom:2px}
 .seclink:hover{color:var(--paper);border-color:var(--paper)}
-.lbsrc{color:var(--gold)}
+.lbsrc{color:var(--red)}
 .lbsrc:hover{text-decoration:underline}
 @media (max-width:640px){.cap{bottom:120px}.herolink{bottom:56px}}
 
@@ -290,24 +293,24 @@ footer{padding-block:80px 40px;color:var(--dim)}
 .fmap path.land{fill:var(--ink-3);stroke:#2a2a2e;stroke-width:.6;vector-effect:non-scaling-stroke}
 .mpt{position:absolute;width:0;height:0;padding:0;border:0;background:none;cursor:pointer;color:var(--paper)}
 .mpt::before{content:"";position:absolute;left:-14px;top:-14px;width:28px;height:28px}
-.mpt i{position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(200,169,106,.18);transition:transform .2s,box-shadow .2s}
+.mpt i{position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px var(--red-soft);transition:transform .2s,box-shadow .2s}
 .mpt.home i{background:transparent;border:1.5px solid var(--gold);box-shadow:none}
 .mpt span{position:absolute;white-space:nowrap;font-family:var(--f-zh-title);font-size:13px;letter-spacing:.08em;color:#cfcdc8;text-shadow:0 1px 3px #000,0 0 8px #000;pointer-events:none;transition:color .2s}
 .mpt.s-r span{left:10px;top:-9px}.mpt.s-l span{right:10px;top:-9px}.mpt.s-t span{left:50%;transform:translateX(-50%);bottom:9px}.mpt.s-b span{left:50%;transform:translateX(-50%);top:8px}
-.mpt:hover i,.mpt.on i,.mpt:focus-visible i{transform:scale(1.5);box-shadow:0 0 0 6px rgba(200,169,106,.25)}
-.mpt:hover span,.mpt.on span{color:var(--gold)}
+.mpt:hover i,.mpt.on i,.mpt:focus-visible i{transform:scale(1.5);box-shadow:0 0 0 6px var(--red-soft)}
+.mpt:hover span,.mpt.on span{color:var(--red)}
 .mpop{position:absolute;z-index:3;width:250px;max-width:calc(100% - 8px);background:rgba(18,18,20,.96);border:1px solid var(--line);padding:12px;display:grid;gap:10px;box-shadow:0 12px 40px rgba(0,0,0,.6)}
 .mpop-h{font-family:var(--f-zh-title);font-size:15px;letter-spacing:.1em;display:grid;gap:4px}
 .mpop-i{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:center}
 .mpop-i .ph{aspect-ratio:4/5;width:56px}
 .mpop-i b{display:block;font-family:var(--f-zh-title);font-weight:600;font-size:14px;letter-spacing:.08em;margin-bottom:4px}
-.mpop-i:hover b{color:var(--gold)}
+.mpop-i:hover b{color:var(--red)}
 @media (max-width:699px){.mpt span{font-size:12px}.mpop{position:static;width:auto;max-width:none;margin-top:14px;grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}.mpop-h{grid-column:1/-1}}
 
 /* footprint map plays as a timeline: the map stays pinned while you scroll, trips draw in from Taiwan in date order */
 .fscroll{position:relative;height:calc(100vh + var(--steps) * 26vh)}
 .fstick{position:sticky;top:calc(72px + env(safe-area-inset-top,0px));min-height:calc(100vh - 96px);display:flex;flex-direction:column;justify-content:center}
-.fmap .arc{fill:none;stroke:var(--gold);stroke-width:1.3;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;opacity:0;stroke-linecap:round;filter:drop-shadow(0 0 3px rgba(200,169,106,.35))}
+.fmap .arc{fill:none;stroke:var(--red);stroke-width:1.3;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;opacity:0;stroke-linecap:round;filter:drop-shadow(0 0 3px rgba(212,80,47,.4))}
 .mpt{transition:opacity .45s}
 .mpt.dim{opacity:.12;pointer-events:none}
 .fdate{position:absolute;left:3%;top:5%;z-index:2;display:grid;gap:6px;pointer-events:none}
@@ -368,7 +371,8 @@ footer{padding-block:80px 40px;color:var(--dim)}
 .chtoc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 36px}
 .chtoc button{display:inline-flex;align-items:baseline;gap:8px;padding:7px 12px;border:1px solid var(--line);border-radius:999px;font-family:var(--f-zh-title);font-size:13px;letter-spacing:.06em;color:var(--paper);background:transparent;cursor:pointer;transition:border-color .2s,color .2s}
 .chtoc button .mono{font-size:11px;color:var(--mute)}
-.chtoc button:hover{border-color:var(--gold);color:var(--gold)}
+.chtoc button:hover{border-color:var(--red);color:var(--red)}
+.chtoc button .mono,.chhead .mono:first-child{color:var(--red)}
 .chap{scroll-margin-top:calc(88px + env(safe-area-inset-top,0px));margin:0 0 56px}
 .chhead{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px;margin-bottom:14px}
 .chhead h3{margin:0;font-family:var(--f-zh-title);font-weight:600;font-size:22px;letter-spacing:.1em;flex:1 1 auto;min-width:0}
@@ -381,3 +385,26 @@ footer{padding-block:80px 40px;color:var(--dim)}
 /* lightbox prev/next slides the photo and its text; nothing may spill outside the viewer while it moves */
 .lb{overflow:hidden}
 .lbghost{will-change:transform,opacity}
+
+/* ---------- 朱印紅 + 圓角 ---------- */
+/* 紅色：卡片上的年月、導覽列目前所在頁、連結 */
+.scard .yr{color:var(--red)}
+.scard:hover .nm{color:var(--red)}
+.scard .nm{transition:color .25s}
+.seclink{color:var(--red);border-color:currentColor}
+.seclink:hover{color:var(--paper);border-color:var(--paper)}
+.links .cur{color:var(--paper);position:relative}
+.links .cur::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;border-radius:2px;background:var(--red)}
+.watchyt{color:var(--red)}
+/* 圓角：照片、卡片、方框；按鈕和標籤變膠囊形。首頁輪播、系列頁左半邊的大封面維持滿版不圓角 */
+.scard .ph,.mcol>button,.film2 .thumb,.film2 .thumb .ph,.filmstrip .thumb,.filmstrip .thumb .ph,.workimg,.workimg img,.about>.ph,.contact .item,.more,.mpop,.stills .ph{border-radius:var(--r);overflow:hidden}
+.scard .ph img{transition:transform .6s cubic-bezier(.2,.7,.2,1),filter .3s}
+.scard:hover .ph{filter:none}
+.scard:hover .ph img{transform:scale(1.04);filter:brightness(1.12)}
+.mpop-i .ph{border-radius:8px}
+.stage img{border-radius:8px}
+.lang,.menu,.chtoc button,.herolink,.tab{border-radius:999px}
+.herolink{padding:10px 18px}
+.tabs{border-bottom:0;gap:6px}
+.tab{border:1px solid var(--line);padding:6px 16px;margin-bottom:0}
+.tab.on{border-color:var(--gold);color:var(--gold)}

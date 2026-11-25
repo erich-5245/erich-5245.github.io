@@ -15,7 +15,7 @@ https://erich-5245.github.io （repo：`erich-5245/erich-5245.github.io`，分�
 index.html              入口，幾乎不用改（標題、分享預覽 meta、Google 字型）
 content.js              ★ 所有文字和照片清單（中英雙語），改內容只改這裡
 assets/app.js           全部功能：路由、版面、看大圖、足跡地圖、動畫
-assets/style.css        樣式（黑底極簡，金色 --gold 當強調色）
+assets/style.css        樣式（黑底極簡；朱印紅 --red 是主要強調色，金色 --gold 只給得獎和地圖上的台灣；照片卡片圓角 --r，按鈕標籤膠囊形）
 assets/map.js           足跡地圖的陸地輪廓，tools/build_map.py 產生，不要手改
 s/<代號>/index.html     每個旅程的獨立網頁（SEO、分享預覽），tools/build_pages.py 產生，不要手改
 photos/                 網頁版照片（JPG + 同名 WebP），見下方「照片」

@@ -46,13 +46,14 @@ const f=(s)=>s.replace(/(〔[^〕]*〕|\[[^\]]*\])/g,'<span class="fill">$1</spa
 
 let lbList=[],lbIdx=0;
 function nav(solid){
+  const h=route(),cur=k=>(k==='series'?(h==='series'||h.startsWith('s-')):h===k)?' cur':'';
   return `<header class="nav ${solid?'solid':''}"><div class="wrap">
     <a class="brand" href="#home">${C.name.en}</a>
     <div class="links">
       <button class="sec" data-go="works">${T(UI.works)}</button>
       <button class="sec" data-go="photo">${T(UI.photo)}</button>
-      <a class="sec" href="#series">${T(UI.seriesNav)}</a>
-      <a class="sec" href="#about">${T(UI.about)}</a>
+      <a class="sec${cur('series')}" href="#series">${T(UI.seriesNav)}</a>
+      <a class="sec${cur('about')}" href="#about">${T(UI.about)}</a>
       <button class="sec" data-go="contact">${T(UI.contact)}</button>
       <button class="lang" id="lang">${L==='zh'?'EN':'中'}</button>
       <button class="menu" id="menu" aria-haspopup="dialog">${L==='zh'?'選單':'Menu'}</button>
@@ -77,7 +78,7 @@ addEventListener('resize',()=>{if(innerWidth>640)closeMenu()});
 function seriesCard(s){
   return `<a class="scard" href="#s-${s.id}">${ph('',thumb(coverOf(s)),null,T(s.name))}
     <div class="meta"><span><span class="nm">${s.name.zh}</span></span><span class="en">${s.name.en}</span></div>
-    <div class="mono">${s.year?f(s.year)+' · ':''}${s.photos.length} ${T(UI.photos)}</div></a>`;
+    <div class="mono">${s.year?`<span class="yr">${f(s.year)}</span> · `:''}${s.photos.length} ${T(UI.photos)}</div></a>`;
 }
 let verIdx=0;
 function workBlock(w){
@@ -158,7 +159,7 @@ function seriesPage(id){
       <a class="back" href="#series">${T(UI.backAll)}</a>
       ${C.films.filter(x=>x.series===s.id).map(fm=>`<a class="filmstrip" href="https://youtu.be/${fm.yt}" target="_blank" rel="noopener">
         <div class="thumb" style="position:relative">${ph('w',fm.thumb||yt(fm.yt),'#1c1d1f')}<span class="play" style="position:absolute;inset:0;margin:auto;width:56px;height:56px;border:1px solid rgba(236,235,231,.75);border-radius:50%;display:grid;place-items:center">▶</span></div>
-        <div><span class="label">${T(UI.film)}</span><h4 style="font-family:var(--f-zh-title);font-size:22px;letter-spacing:.08em;margin:6px 0">${f(T(fm.title))}</h4><div class="mono">${f(fm.year)} · ${f(fm.runtime)}</div><p style="color:var(--gold);margin:12px 0 0;font-size:13px">${T(UI.watchYt)}</p></div></a>`).join('')}
+        <div><span class="label">${T(UI.film)}</span><h4 style="font-family:var(--f-zh-title);font-size:22px;letter-spacing:.08em;margin:6px 0">${f(T(fm.title))}</h4><div class="mono">${f(fm.year)} · ${f(fm.runtime)}</div><p class="watchyt" style="margin:12px 0 0;font-size:13px">${T(UI.watchYt)}</p></div></a>`).join('')}
       ${chaptersBlock(s)}
       <a class="nextlink" href="#s-${nx.id}"><span><span class="label">${T(UI.next)}</span><br><span class="nm">${nx.name.zh}</span> <span class="mono">${nx.name.en}</span></span><span style="font-size:28px">→</span></a>
       <footer class="mono">© 2026 ${T(C.name)}</footer>
