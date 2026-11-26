@@ -562,5 +562,16 @@ const C = {
       role: { zh: '活動長', en: 'Activities Officer' },
       desc: { zh: '負責系上活動的前期規劃與籌備，一學年約五場。',
               en: 'Planned and prepared around five department events over the academic year.' } }
+  ],
+
+  /* ---------- 其他作品（關於頁「Projects」） ---------- */
+  projects: [
+    { time: '2026', name: 'Island', icon: 'photos/projects/island.png',
+      tag: { zh: 'Windows 桌面工具', en: 'Windows desktop app' },
+      desc: { zh: '我做的 Windows 動態島：音樂、計時、視窗切換和各種通知，收在螢幕上方的一顆膠囊裡。用 C# / WPF 開發，免費開源。',
+              en: 'A dynamic island for Windows that I built: music, timers, window switching and notifications, tucked into a capsule at the top of the screen. Written in C# / WPF, free and open source.' },
+      links: [
+        { label: { zh: '介紹網站', en: 'Website' }, url: 'https://erich-5245.github.io/island/' },
+        { label: { zh: 'GitHub 原始碼', en: 'Source on GitHub' }, url: 'https://github.com/erich-5245/island' } ] }
   ]
 };

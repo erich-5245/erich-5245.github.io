@@ -114,6 +114,17 @@ section.blk{padding-block:96px 24px}
 .exp .t{font-family:var(--f-zh-title);font-size:18px;letter-spacing:.06em}
 .exp .r{color:var(--mute);font-size:13px}
 @media (max-width:720px){.exp .row{grid-template-columns:minmax(0,1fr);gap:4px}}
+.proj{display:grid;grid-template-columns:72px minmax(0,1fr);gap:24px;padding-block:26px;border-bottom:1px solid var(--line);align-items:start}
+.proj .pico{width:72px;height:72px;border-radius:16px;display:block}
+.proj .phead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.proj .t{font-family:var(--f-zh-title);font-size:20px;letter-spacing:.06em}
+.proj .r{color:var(--mute);font-size:13px}
+.proj .phead .mono{margin-left:auto;color:var(--mute)}
+.proj .pdesc{margin:10px 0 0;line-height:1.8;max-width:40em}
+.proj .plinks{display:flex;gap:20px;flex-wrap:wrap;margin-top:14px;font-size:14px}
+.proj .plinks a{color:var(--red);text-decoration:none;border-bottom:1px solid transparent}
+.proj .plinks a:hover{border-bottom-color:currentColor}
+@media (max-width:720px){.proj{grid-template-columns:56px minmax(0,1fr);gap:16px}.proj .pico{width:56px;height:56px;border-radius:13px}}
 
 /* contact */
 .contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px}

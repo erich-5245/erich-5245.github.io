@@ -86,9 +86,10 @@ def main():
     awards = ''.join(f"<li>{html.escape(v['year'])} {html.escape(t(v['contest']))} {html.escape(t(v['award']))}《{html.escape(t(v['title']))}》</li>"
                      for w in C['works'] for v in w['versions'])
     exp = ''.join(f"<li>{html.escape(e['time'])} {html.escape(t(e['title']))}</li>" for e in C['experience'])
+    projs = ''.join(f"<li><a href=\"{html.escape(p['links'][0]['url'])}\">{html.escape(p['name'])}</a>：{html.escape(t(p['desc']))}</li>" for p in C.get('projects', []))
     url = f'{BASE}about/'
     write('about', page(idx, '../', f'關於 {name}｜Eric Hung 攝影作品集', t(C['about']), url, 'photos/og.jpg',
-                        f'<h1>{html.escape(name)}</h1><p>{html.escape(t(C["about"]))}</p><h2>獲獎</h2><ul>{awards}</ul><h2>經歷</h2><ul>{exp}</ul>', 'about'))
+                        f'<h1>{html.escape(name)}</h1><p>{html.escape(t(C["about"]))}</p><h2>獲獎</h2><ul>{awards}</ul><h2>經歷</h2><ul>{exp}</ul><h2>其他作品</h2><ul>{projs}</ul>', 'about'))
     urls.append(url); print('  ✓ about/')
     # 旅程系列總覽
     trips = [s for s in C['series'] if s.get('kind') != 'singles']
