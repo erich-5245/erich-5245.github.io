@@ -224,7 +224,8 @@ function mapScroll(){
   let p=run>0?Math.min(1,Math.max(0,-r.top/run)):1;if(reduceMotion()||sc.classList.contains('static'))p=1;
   const s=p*n*1.0001;
   sc.querySelectorAll('.arc').forEach(a=>{const k=+a.dataset.a,t=Math.min(1,Math.max(0,(s-k)/(+a.dataset.b-k)));a.style.strokeDashoffset=(1-t).toFixed(3);a.style.opacity=t>0?1:0});
-  let lit=0;sc.querySelectorAll('.mpt').forEach(b=>{const k=+b.dataset.step,on=k<0||s>=k;b.classList.toggle('dim',!on);if(on&&k>=0)lit++});
+  let lit=0;sc.querySelectorAll('.mpt').forEach(b=>{const k=+b.dataset.step,on=k<0||s>=k,was=!b.classList.contains('dim');b.classList.toggle('dim',!on);if(on&&k>=0)lit++;
+    if(on&&!was&&b.classList.contains('local')){b.classList.remove('pulse');void b.offsetWidth;b.classList.add('pulse')}});
   const dates=mapTimeline(mapPoints()).dates,i=Math.min(dates.length-1,Math.floor(s));
   const fd=sc.querySelector('[data-fd]'),fn=sc.querySelector('[data-fn]');
   if(fd)fd.textContent=p>=1?`${dates[0].slice(0,4)} — ${dates[dates.length-1].slice(0,4)}`:dates[Math.max(0,i)];
@@ -262,14 +263,15 @@ function mapBlock(){
   const M=window.MAPDATA;if(!M||!C.places)return '';
   const pts=mapPoints();
   const dots=pts.map((p,i)=>{const [x,y]=mapXY(p.lon,p.lat);
-    return `<button class="mpt s-${p.side||'r'}${p.home?' home':''}" data-mp="${i}" data-step="${p.home?-1:mapTimeline(pts).stepOf[i]}" style="left:${x.toFixed(2)}%;top:${y.toFixed(2)}%" aria-label="${f(T(p))}"><i></i><span>${f(T(p))}</span></button>`}).join('');
+    return `<button class="mpt s-${p.side||'r'}${p.home?' home':''}${p.local?' local':''}" data-mp="${i}" data-step="${p.home?-1:mapTimeline(pts).stepOf[i]}" style="left:${x.toFixed(2)}%;top:${y.toFixed(2)}%" aria-label="${f(T(p))}"><i></i><span>${f(T(p))}</span></button>`}).join('');
   const T0=mapTimeline(pts),home=pts.find(p=>p.home);
   const hx=home?mapXY(home.lon,home.lat):[50,50];
   const XY=i=>{const q=pts[i],[x,y]=mapXY(q.lon,q.lat);return [x*M.w/100,y*M.h/100]};
   const arc=(a,b,t0,t1)=>{const dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy),cx=(a[0]+b[0])/2-dy*.22,cy=(a[1]+b[1])/2+dx*.22-len*.08;
     return `<path class="arc" data-a="${t0.toFixed(3)}" data-b="${t1.toFixed(3)}" pathLength="1" d="M${a[0].toFixed(1)},${a[1].toFixed(1)}Q${cx.toFixed(1)},${cy.toFixed(1)} ${b[0].toFixed(1)},${b[1].toFixed(1)}"/>`};
   const H=[hx[0]*M.w/100,hx[1]*M.h/100];
-  const arcs=T0.trips.map(t=>{const n=t.seq.length;return t.seq.map((i,j)=>arc(j?XY(t.seq[j-1]):H,XY(i),t.step+j*.6/n,t.step+(j+1)*.6/n)).join('')}).join('');
+  /* local:true 的地點（台灣境內，例如玉山）不畫弧線，只在那一步亮起並閃一圈 */
+  const arcs=T0.trips.map(t=>{const n=t.seq.length;return t.seq.map((i,j)=>pts[i].local?'':arc(j&&!pts[t.seq[j-1]].local?XY(t.seq[j-1]):H,XY(i),t.step+j*.6/n,t.step+(j+1)*.6/n)).join('')}).join('');
   return `<div class="sechead fsec"><h3 style="font-size:30px">${L==='zh'?'Footprints<small>足跡</small>':'Footprints'}</h3><span class="mono">${L==='zh'?'點一個地方，看那裡的照片':'Pick a place to see its photos'}</span></div>
     <div class="fscroll" data-fscroll style="--steps:${T0.dates.length}"><div class="fstick">
     <div class="fwrap" data-fmap><div class="fmap" style="aspect-ratio:${M.w}/${M.h}"><svg viewBox="0 0 ${M.w} ${M.h}" aria-hidden="true" preserveAspectRatio="none"><path class="land" d="${M.d}"/>${arcs}</svg>${dots}</div>

@@ -48,7 +48,7 @@ google190e13b291395c2e.html  Google Search Console 驗證檔，**不能刪**
   - `dir` = 照片實際所在的資料夾 `photos/series/<dir>/`。照片檔不搬家，合併旅程時只改 `dir`。
   - **舊城市代號自動對應**：章節的 `dir` 如果不等於旅程 `id`（例如 `busan`），`#s-busan` 會打開「大邱・釜山・慶州」並捲到釜山章。所以 `hero`、`singles.from`、`places` 裡寫舊代號沒關係。
   - 單張系列沒有 `chapters`，直接是 `photos`。
-- `places`：足跡地圖的點 `{ zh, en, lon, lat, series: [代號...], side: 'r'|'l'|'t'|'b', group?, home? }`。`series` 可以寫章節的舊城市代號，彈出卡片會顯示章節名和月份。`group` 是手機上太擠時合併的分組（定義在 `groups`）。
+- `places`：足跡地圖的點 `{ zh, en, lon, lat, series: [代號...], side: 'r'|'l'|'t'|'b', group?, home?, local? }`。`local: true` 給台灣境內的地點（例如玉山）：不畫弧線，只在那一步亮起並閃一圈紅色漣漪。`series` 可以寫章節的舊城市代號，彈出卡片會顯示章節名和月份。`group` 是手機上太擠時合併的分組（定義在 `groups`）。
 - `experience`：關於頁的經歷。
 
 **照片簡述（caption）的寫法**：一句、10–25 字，只寫畫面看得到的東西；Eric 會改中文，英文跟著中文直譯。
@@ -60,7 +60,7 @@ google190e13b291395c2e.html  Google Search Console 驗證檔，**不能刪**
 - **照片牆**：`layoutMasonry()` 把照片放進最短的欄，最後一張最多裁 15% 讓底部切齊；章節各自一個 `data-mason` 區塊（`data-from` / `data-to`）。
 - **看大圖**：`openLb` / `drawLb`；上一張下一張用 `lbStep(±1)`（照片＋文字滑動，手機可手指拖曳，放開超過 50px 才翻頁）。簡述位置：寬螢幕在右側、筆電在下方、手機貼在照片正下方。
 - **換頁動畫**：View Transitions（`navigate()`），封面從卡片放大到左半邊；`prefers-reduced-motion` 時全部關掉。
-- **足跡地圖**：`mapBlock()` / `mapScroll()`，往下滑時依年月播放，每趟旅程從台灣出發依章節一站接一站畫弧線。
+- **足跡地圖**：`mapBlock()` / `mapScroll()`，往下滑時依年月播放，每趟旅程從台灣出發依章節一站接一站畫弧線（`local` 的點例外，不畫線）。
 - 換語言是 `L`（`'zh'|'en'`，存在 localStorage），文字用 `T(obj)` 取。
 
 ## 照片

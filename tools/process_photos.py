@@ -29,7 +29,7 @@ FOLDERS = {
     '2024.08 日本北陸': 'hokuriku', '2025.01 西安': 'xian-2025', '2025.01 廈門泉州': 'xiamen-quanzhou',
     '2025.01武當山': 'wudang', '2025.09 大邱': 'daegu', '2025.09 釜山': 'busan', '2025.09 慶州': 'gyeongju',
     '2026.01 成都': 'chengdu', '2026.01 首爾': 'seoul', '2026.06 日本四國': 'shikoku',
-    '2026.10 泉州福州': 'quanzhou-fuzhou', '單張': 'singles',
+    '2026.10 泉州福州': 'quanzhou-fuzhou', '2026.12 玉山': 'yushan', '單張': 'singles',
 }
 CAMERAS = {'ILCE-7M4': 'Sony A7 IV', 'ILCE-7CM2': 'Sony A7C II', 'RICOH GR IIIx': 'Ricoh GR IIIx', 'Canon EOS 700D': 'Canon EOS 700D'}
 FULL, THUMB_JPG, THUMB_WEBP = 2000, 800, 720

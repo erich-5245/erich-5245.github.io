@@ -305,6 +305,11 @@ footer{padding-block:80px 40px;color:var(--dim)}
 .fmap .arc{fill:none;stroke:var(--red);stroke-width:1.3;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;opacity:0;stroke-linecap:round;filter:drop-shadow(0 0 3px rgba(212,80,47,.4))}
 .mpt{transition:opacity .45s}
 .mpt.dim{opacity:.12;pointer-events:none}
+/* 台灣境內的地點（玉山）：沒有弧線，亮起時從點擴散出一圈 */
+.mpt.local i::after{content:"";position:absolute;inset:-1px;border-radius:50%;border:1.5px solid var(--red);opacity:0;pointer-events:none}
+.mpt.local.pulse i::after{animation:mpt-ring 1.1s ease-out 1}
+@keyframes mpt-ring{0%{transform:scale(1);opacity:.9}100%{transform:scale(4.2);opacity:0}}
+@media (prefers-reduced-motion:reduce){.mpt.local.pulse i::after{animation:none}}
 .fdate{position:absolute;left:3%;top:5%;z-index:2;display:grid;gap:6px;pointer-events:none}
 .fdate span{font-size:clamp(22px,3.4vw,44px);letter-spacing:.06em;color:var(--paper)}
 .fdate small{font-size:12px;letter-spacing:.14em;color:var(--mute)}

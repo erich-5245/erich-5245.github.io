@@ -127,6 +127,33 @@ const C = {
        一句簡述：caption: { zh: '…', en: '…' }，會顯示在看大圖時的下方，也當作圖片的替代文字
      舊的城市代號（例如 busan、beijing）會自動對應到所在的旅程和章節，舊連結不會壞 */
   series: [
+    { id: 'yushan', name: { zh: '玉山', en: 'Yushan' }, year: '2026.12', cover: 'dsc09820.jpg', coverDir: 'yushan',
+      intro: { zh: '十二月和朋友上玉山，兩天一夜：第一天走到山屋，隔天摸黑出發，在主峰等日出。', en: 'Yushan with friends in December, two days and one night: up to the cabin on the first day, then out in the dark the next morning to wait for sunrise on the Main Peak.' },
+      chapters: [
+        { key: 'd1', date: '12.03', name: { zh: '上山', en: 'The climb' }, dir: 'yushan', cover: 'dsc09669.jpg',
+          note: { zh: '從步道走進山裡，一路看雲從山谷爬上來，天黑前到山屋。', en: 'Into the mountains on foot, watching the clouds climb out of the valleys, and at the cabin before dark.' },
+          photos: [
+            { file: 'dsc09587.jpg', caption: { zh: '林間的木棧道，陽光從樹縫灑下來', en: 'A boardwalk through the woods, sunlight filtering through the trees' }, w: 2000, h: 1333, exif: {"camera": "Sony A7C II", "focal": "25mm", "aperture": "f/5", "shutter": "1/400s", "iso": "320"} },
+            { file: 'dsc09599.jpg', caption: { zh: '兩側稜線之間的深谷，一路延伸到天邊', en: 'A deep valley between two ridges, running all the way to the horizon' }, w: 1333, h: 2000, exif: {"camera": "Sony A7C II", "focal": "27mm", "aperture": "f/5", "shutter": "1/400s", "iso": "50"} },
+            { file: 'dsc09611.jpg', caption: { zh: '從枝葉縫隙裡看到的一彎白天的月亮', en: 'A daytime crescent moon through a gap in the branches' }, w: 2000, h: 1333, exif: {"camera": "Sony A7C II", "focal": "78mm", "aperture": "f/5", "shutter": "1/400s", "iso": "50"} },
+            { file: 'dsc09669.jpg', caption: { zh: '前景一叢紅葉，後方是整排陡峭的岩壁', en: 'A spray of red leaves in front of a long wall of sheer cliffs' }, w: 2000, h: 1333, exif: {"camera": "Sony A7C II", "focal": "75mm", "aperture": "f/5", "shutter": "1/320s", "iso": "50"} },
+            { file: 'dsc09672.jpg', caption: { zh: '背著藍色背包的兩個山友，走在岩壁下方', en: 'Two hikers with blue packs, small beneath the cliffs' }, w: 1333, h: 2000, exif: {"camera": "Sony A7C II", "focal": "81mm", "aperture": "f/5.6", "shutter": "1/320s", "iso": "50"} },
+            { file: 'dsc09678.jpg', caption: { zh: '逆光飄揚的國旗，太陽就在旗桿旁', en: 'The national flag flying into the light, the sun right beside the pole' }, w: 2000, h: 1333, exif: {"camera": "Sony A7C II", "focal": "64mm", "aperture": "f/5.6", "shutter": "1/3200s", "iso": "125"} },
+            { file: 'r0006914.jpg', caption: { zh: '雲從山的另一側漫過來，蓋住半座山頭', en: 'Cloud spilling over from the far side and swallowing half the peak' }, w: 2000, h: 1333, exif: {"camera": "Ricoh GR IIIx", "focal": "40mm", "aperture": "f/6.3", "shutter": "1/500s", "iso": "320"} },
+            { file: 'r0006935.jpg', caption: { zh: '起霧之後，只剩下一棵冷杉的剪影', en: 'Once the fog rolled in, only the silhouette of a fir remained' }, w: 1333, h: 2000, exif: {"camera": "Ricoh GR IIIx", "focal": "40mm", "aperture": "f/5.6", "shutter": "1/1000s", "iso": "320"} },
+            { file: 'dsc09724.jpg', caption: { zh: '天黑前最後一道橘光，一旁是樹的剪影', en: 'The last orange light before dark, a tree in silhouette' }, w: 2000, h: 1333, exif: {"camera": "Sony A7C II", "focal": "180mm", "aperture": "f/5.6", "shutter": "1/100s", "iso": "160"} }
+          ] },
+        { key: 'd2', date: '12.04', name: { zh: '登頂', en: 'Summit' }, dir: 'yushan', cover: 'dsc09754.jpg',
+          note: { zh: '天還沒亮就出發，在主峰等到日出。', en: 'Out before first light, and waiting on the Main Peak for the sun to come up.' },
+          photos: [
+            { file: 'dsc09740.jpg', caption: { zh: '天亮前出發，山谷裡還亮著城鎮的燈', en: 'Setting off before dawn, town lights still glowing in the valley' }, w: 2000, h: 1333, exif: {"camera": "Sony A7C II", "focal": "45mm", "aperture": "f/4", "shutter": "2s", "iso": "2500"} },
+            { file: 'dsc09754.jpg', caption: { zh: '太陽從雲海後面升起', en: 'The sun rising from behind a sea of clouds' }, w: 2000, h: 1333, exif: {"camera": "Sony A7C II", "focal": "200mm", "aperture": "f/5.6", "shutter": "1/800s", "iso": "160"} },
+            { file: 'dsc09769.jpg', caption: { zh: '晨光照在稜線上，遠處山頭上是北峰氣象站', en: 'Morning light on the ridge, the North Peak weather station on the far summit' }, w: 1333, h: 2000, exif: {"camera": "Sony A7C II", "focal": "78mm", "aperture": "f/5", "shutter": "1/125s", "iso": "400"} },
+            { file: 'dsc09784.jpg', caption: { zh: '停在岩石上的一隻小鳥，背後是一整片藍', en: 'A small bird on a rock against a wall of blue' }, w: 2000, h: 1333, exif: {"camera": "Sony A7C II", "focal": "200mm", "aperture": "f/5.6", "shutter": "1/200s", "iso": "640"} },
+            { file: 'dsc09803.jpg', caption: { zh: '碎石坡上，一株轉紅的小植物', en: 'A small plant turning red among the scree' }, w: 1333, h: 2000, exif: {"camera": "Sony A7C II", "focal": "106mm", "aperture": "f/5.6", "shutter": "1/200s", "iso": "640"} },
+            { file: 'dsc09820.jpg', caption: { zh: '朋友在山頂張開雙臂，致敬 The 1975 的專輯封面', en: 'A friend on the summit with arms spread wide, a nod to The 1975’s album cover' }, w: 2000, h: 1333, exif: {"camera": "Sony A7C II", "focal": "189mm", "aperture": "f/5.6", "shutter": "1/4000s", "iso": "250"} }
+          ] }
+      ] },
     { id: 'quanzhou-fuzhou', name: { zh: '泉州・福州', en: 'Quanzhou & Fuzhou' }, year: '2026.10', cover: 'dsc00021.jpg', coverDir: 'quanzhou-fuzhou',
       intro: { zh: '梅竹書院第六屆，帶著 GR IIIx 在泉州與福州之間走走拍拍。', en: 'Meizhu Academy, sixth edition: wandering between Quanzhou and Fuzhou with a GR IIIx.' },
       chapters: [
@@ -522,7 +549,8 @@ const C = {
   /* ---------- 足跡地圖（顯示在「系列」頁上方）----------
      每個點：名稱、經緯度（lon 經度, lat 緯度）、連到哪些系列；
      side 是文字放在點的哪一邊：r 右、l 左、t 上、b 下；
-     group 是手機上太擠時會合併成一個點的分組 */
+     group 是手機上太擠時會合併成一個點的分組；
+     local: true 是台灣境內的地點（例如玉山），不畫弧線，只在那一步亮起並閃一圈 */
   places: [
     { zh: '北京', en: 'Beijing', lon: 116.40, lat: 39.90, series: ['beijing'], side: 'r' },
     { zh: '西安', en: 'Xi\u2019an', lon: 108.94, lat: 34.34, series: ['xian-2024', 'xian-2025'], side: 'l' },
@@ -532,6 +560,7 @@ const C = {
     { zh: '泉州', en: 'Quanzhou', lon: 118.59, lat: 24.91, series: ['quanzhou-fuzhou', 'xiamen-quanzhou'], side: 'r', group: 'fj' },
     { zh: '廈門', en: 'Xiamen', lon: 118.09, lat: 24.48, series: ['xiamen', 'xiamen-quanzhou'], side: 'l', group: 'fj' },
     { zh: '台灣', en: 'Taiwan', lon: 121.20, lat: 24.50, series: ['singles'], side: 'r', home: true },
+    { zh: '玉山', en: 'Yushan', lon: 120.96, lat: 23.47, series: ['yushan'], side: 'l', local: true },  /* local：台灣境內，不畫弧線 */
     { zh: '首爾', en: 'Seoul', lon: 126.98, lat: 37.57, series: ['seoul'], side: 'l' },
     { zh: '大邱', en: 'Daegu', lon: 128.60, lat: 35.87, series: ['daegu'], side: 'l', group: 'kr' },
     { zh: '慶州', en: 'Gyeongju', lon: 129.22, lat: 35.86, series: ['gyeongju'], side: 'r', group: 'kr' },
