@@ -30,7 +30,7 @@ google190e13b291395c2e.html  Google Search Console 驗證檔，**不能刪**
 `const C = { ... }`，每段文字都是 `{ zh: '…', en: '…' }`。`〔…〕` 代表還沒填，網站會用金色顯示。
 
 - `name` `intro` `about` `contact` `analytics`（GoatCounter 代碼 `erich-5245`）
-- `hero`：首頁輪播，`{ file: 'hero/xxx.jpg', series: '<系列或舊城市代號>', title, sub }`
+- `hero`：首頁輪播，`{ file: 'hero/xxx.jpg', series: '<系列或舊城市代號>', title, sub, pos }`；`pos` 是電腦版滿版時照片的上下位置（0% 貼上緣、100% 貼下緣），換照片要重新看裁切
 - `works`：得獎作品（《破格》《日常的節奏》是**同一張照片**投兩個比賽，`versions` 兩筆）
 - `films`：影片（YouTube 代碼 `yt`，`series` 連到系列）
 - `singles`：首頁「精選」12 張，`{ file: 'series/<資料夾>/x.jpg', from: '<代號>', title, text, place, exif }`

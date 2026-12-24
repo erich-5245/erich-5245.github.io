@@ -100,7 +100,7 @@ function workBlock(w){
 function home(){
   return `<div class="hero" id="hero">
       <div class="bars">${C.hero.map((_,i)=>`<div class="bar"><i id="b${i}"></i></div>`).join('')}</div>
-      ${C.hero.map((h,i)=>`<div class="slide" id="sl${i}">${heroImg(`photos/${h.file}`,i)}</div>`).join('')}
+      ${C.hero.map((h,i)=>`<div class="slide" id="sl${i}"${h.pos?` style="--pos:${h.pos}"`:''}>${heroImg(`photos/${h.file}`,i)}</div>`).join('')}
       <div class="shade"></div>
       ${nav(false)}
       <div class="hint mono">${T(UI.hint)}</div>

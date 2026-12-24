@@ -25,11 +25,11 @@ const C = {
 
   /* ---------- 首頁開場輪播（建議 5–6 張橫圖） ---------- */
   hero: [
-    { file: 'hero/dsc03751.jpg', series: 'shikoku', title: { zh: '四國', en: 'Shikoku' }, sub: { zh: '2026.06', en: '2026.06' } },
-    { file: 'hero/img_8071.jpg', series: 'seoul', title: { zh: '首爾', en: 'Seoul' }, sub: { zh: '2026.01', en: '2026.01' } },
-    { file: 'hero/img_6678.jpg', series: 'busan', title: { zh: '釜山', en: 'Busan' }, sub: { zh: '2025.09', en: '2025.09' } },
-    { file: 'hero/img_0223.jpg', series: 'hokuriku', title: { zh: '北陸', en: 'Hokuriku' }, sub: { zh: '2024.08', en: '2024.08' } },
-    { file: 'hero/img_9218.jpg', series: 'beijing', title: { zh: '北京', en: 'Beijing' }, sub: { zh: '2024.07', en: '2024.07' } }
+    { file: 'hero/dsc03751.jpg', pos: '55%', series: 'shikoku', title: { zh: '四國', en: 'Shikoku' }, sub: { zh: '2026.06', en: '2026.06' } },
+    { file: 'hero/img_8071.jpg', pos: '70%', series: 'seoul', title: { zh: '首爾', en: 'Seoul' }, sub: { zh: '2026.01', en: '2026.01' } },
+    { file: 'hero/img_6678.jpg', pos: '78%', series: 'busan', title: { zh: '釜山', en: 'Busan' }, sub: { zh: '2025.09', en: '2025.09' } },
+    { file: 'hero/img_0223.jpg', pos: '100%', series: 'hokuriku', title: { zh: '北陸', en: 'Hokuriku' }, sub: { zh: '2024.08', en: '2024.08' } },
+    { file: 'hero/img_9218.jpg', pos: '20%', series: 'beijing', title: { zh: '北京', en: 'Beijing' }, sub: { zh: '2024.08', en: '2024.08' } }
   ],
 
   /* ---------- 影像作品：得獎照片（同一張照片、兩個版本） ---------- */
@@ -380,7 +380,7 @@ const C = {
             { file: 'img_6619.jpg', caption: { zh: '海邊的佛塔', en: 'A pagoda by the sea' }, w: 1333, h: 2000, exif: {"camera": "Canon EOS 700D", "focal": "47mm", "aperture": "f/10", "shutter": "1/250s", "iso": "100"} },
             { file: 'img_6629.jpg', caption: { zh: '掛滿彩色燈籠的寺院', en: 'A temple hung with colorful lanterns' }, w: 2000, h: 1333, exif: {"camera": "Canon EOS 700D", "focal": "18mm", "aperture": "f/6.3", "shutter": "1/100s", "iso": "100"} },
             { file: 'img_6641.jpg', caption: { zh: '伸向海面的觀景台', en: 'An observation deck reaching out over the sea' }, w: 2000, h: 1333, exif: {"camera": "Canon EOS 700D", "focal": "55mm", "aperture": "f/6.3", "shutter": "1/500s", "iso": "160"} },
-            { file: 'img_6649.jpg', caption: { zh: '青沙埔站下延伸的鐵軌', en: 'Tracks stretching on below Cheongsapo Station' }, w: 1333, h: 2000, exif: {"camera": "Canon EOS 700D", "focal": "178mm", "aperture": "f/5.6", "shutter": "1/250s", "iso": "500"} },
+            { file: 'img_6649.jpg', caption: { zh: '青沙埔站旁延伸的鐵軌', en: 'Tracks stretching on beside Cheongsapo Station' }, w: 1333, h: 2000, exif: {"camera": "Canon EOS 700D", "focal": "178mm", "aperture": "f/5.6", "shutter": "1/250s", "iso": "500"} },
             { file: 'img_6659.jpg', caption: { zh: '港口的紅白燈塔', en: 'Red and white lighthouses at the harbor' }, w: 2000, h: 1333, exif: {"camera": "Canon EOS 700D", "focal": "55mm", "aperture": "f/8", "shutter": "1/320s", "iso": "100"} },
             { file: 'img_6678.jpg', caption: { zh: '雲層下的天空膠囊列車', en: 'The Sky Capsule under the clouds' }, w: 2000, h: 1333, exif: {"camera": "Canon EOS 700D", "focal": "61mm", "aperture": "f/9", "shutter": "1/400s", "iso": "100"} },
             { file: 'img_6683.jpg', caption: { zh: '高架軌道下的黃色海岸列車', en: 'The yellow beach train beneath the elevated track' }, w: 1333, h: 2000, exif: {"camera": "Canon EOS 700D", "focal": "178mm", "aperture": "f/5.6", "shutter": "1/250s", "iso": "250"} },
@@ -590,7 +590,11 @@ const C = {
     { time: '2025–2026', title: { zh: '陽明交大管科系學會', en: 'NYCU Management Science Student Association' },
       role: { zh: '活動長', en: 'Activities Officer' },
       desc: { zh: '負責系上活動的前期規劃與籌備，一學年約五場。',
-              en: 'Planned and prepared around five department events over the academic year.' } }
+              en: 'Planned and prepared around five department events over the academic year.' } },
+    { time: '2024–2025', title: { zh: '管科營', en: 'Management Science Camp' },
+      role: { zh: '2024 隊輔、2025 活動長', en: 'Group counsellor (2024), Activities lead (2025)' },
+      desc: { zh: '2024 年擔任隊輔，2025 年擔任活動長，統籌約 60 名學員的營隊活動。',
+              en: 'Served as a group counsellor in 2024, then as activities lead in 2025, coordinating the camp activities for around 60 participants.' } }
   ],
 
   /* ---------- 其他作品（關於頁「Projects」） ---------- */
