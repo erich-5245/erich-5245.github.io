@@ -59,7 +59,7 @@ function nav(solid){
 /* 手機選單：窄螢幕上方的連結藏起來，改成點「選單」打開全螢幕清單 */
 function openMenu(){
   closeMenu();const h=route(),d=document.createElement('div');d.className='mnav';d.id='mnav';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
-  const it=(attr,zh,en,on)=>`<${attr[0]==='#'?`a href="${attr}"`:`button data-go="${attr}"`} class="${on?'on':''}">${zh}<em>${en}</em></${attr[0]==='#'?'a':'button'}>`;
+  const it=(attr,zh,en,on)=>`<${attr[0]==='#'?`a href="${attr}"`:`button data-go="${attr}"`} class="${on?'on':''}">${zh}${zh===en?'':`<em>${en}</em>`}</${attr[0]==='#'?'a':'button'}>`;
   d.innerHTML=`<div class="mtop"><a class="brand" href="#home">${C.name.en}</a><button class="x" aria-label="Close">×</button></div><nav>
     ${it('works',T(UI.works),'Works')}${it('photo',L==='zh'?'精選':'Selected','Selected')}
     ${it('#series',T(UI.cities),'Series',h==='series'||h.startsWith('s-'))}${it('#about',T(UI.about),'About',h==='about')}${it('contact',T(UI.contact),'Contact')}</nav>`;
