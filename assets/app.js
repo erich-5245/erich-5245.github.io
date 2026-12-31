@@ -218,21 +218,40 @@ function mapTimeline(pts){
   return {dates,stepOf:lightAt.map(v=>v===Infinity?0:v),trips};
 }
 const reduceMotion=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
-function mapScroll(){
-  const sc=document.querySelector('[data-fscroll]');if(!sc)return;
-  const n=+getComputedStyle(sc).getPropertyValue('--steps')||1,r=sc.getBoundingClientRect(),run=sc.offsetHeight-innerHeight;
-  let p=run>0?Math.min(1,Math.max(0,-r.top/run)):1;if(reduceMotion()||sc.classList.contains('static'))p=1;
-  const s=p*n*1.0001;
-  sc.querySelectorAll('.arc').forEach(a=>{const k=+a.dataset.a,t=Math.min(1,Math.max(0,(s-k)/(+a.dataset.b-k)));a.style.strokeDashoffset=(1-t).toFixed(3);a.style.opacity=t>0?1:0});
-  let lit=0;sc.querySelectorAll('.mpt').forEach(b=>{const k=+b.dataset.step,on=k<0||s>=k,was=!b.classList.contains('dim');b.classList.toggle('dim',!on);if(on&&k>=0)lit++;
-    if(on&&!was&&b.classList.contains('local')){b.classList.remove('pulse');void b.offsetWidth;b.classList.add('pulse')}});
-  const dates=mapTimeline(mapPoints()).dates,i=Math.min(dates.length-1,Math.floor(s));
-  const fd=sc.querySelector('[data-fd]'),fn=sc.querySelector('[data-fn]');
+/* 足跡地圖自動循環播放（畫線 → 停留 → 淡出 → 重來，毫秒）：地圖六成進到畫面才開始；離開畫面、滑鼠停在地點上、或打開地點卡片時暫停；滑走再回來從頭播 */
+const MAP_PLAY=5500,MAP_HOLD=3500,MAP_FADE=600;
+let mapS=null,mapRaf=0;
+function mapScroll(){if(!mapRaf)mapRaf=requestAnimationFrame(mapTick)}
+function mapTick(now){
+  mapRaf=0;const sc=document.querySelector('[data-fscroll]');if(!sc)return;
+  if(!mapS||mapS.el!==sc){mapS={el:sc,t:0,last:0,off:false,seen:false};mapDraw(sc,reduceMotion()?1:0)}
+  if(reduceMotion()){mapDraw(sc,1);return}
+  const m=mapS,open=!sc.querySelector('.mpop').hidden,w=sc.querySelector('.fmap').getBoundingClientRect(),vis=Math.min(innerHeight,w.bottom)-Math.max(0,w.top);
+  if(vis<=0){if(m.seen&&!open){m.t=0;m.seen=false;mapDraw(sc,0)}m.last=0;return}
+  if(!m.seen){if(vis<Math.min(w.height,innerHeight)*.6){m.last=0;return}m.seen=true}
+  const busy=m.off||open||(canHover()&&sc.querySelector('.mpt:hover'));
+  if(m.last&&!busy)m.t+=Math.min(100,now-m.last);
+  m.last=now;
+  const end=MAP_PLAY+MAP_HOLD+MAP_FADE;if(m.t>=end)m.t=0;
+  mapDraw(sc,Math.min(1,m.t/MAP_PLAY),Math.max(0,(m.t-MAP_PLAY-MAP_HOLD)/MAP_FADE));
+  if(!m.off)mapScroll();
+}
+function mapDraw(sc,p,fade=0){
+  const dates=mapTimeline(mapPoints()).dates,s=p*dates.length*1.0001,fm=sc.querySelector('.fmap');
+  /* 線寬照地圖縮放換算；不能用 non-scaling-stroke，大螢幕上弧線會畫不到終點 */
+  fm.style.setProperty('--u',(window.MAPDATA.w/(fm.clientWidth||window.MAPDATA.w)).toFixed(3));
+  sc.querySelectorAll('.arc').forEach(a=>{const k=+a.dataset.a,t=Math.min(1,Math.max(0,(s-k)/(+a.dataset.b-k)));a.style.strokeDashoffset=(1-t).toFixed(3);a.style.opacity=t>0?1-fade:0});
+  let lit=0;sc.querySelectorAll('.mpt').forEach(b=>{const k=+b.dataset.step,on=k<0||s>=k,was=!b.classList.contains('dim');b.classList.toggle('dim',!on||(fade>0&&k>=0));if(on&&k>=0)lit++;
+    if(on&&!was&&!fade&&b.classList.contains('local')){b.classList.remove('pulse');void b.offsetWidth;b.classList.add('pulse')}});
+  const i=Math.min(dates.length-1,Math.floor(s)),fd=sc.querySelector('[data-fd]'),fn=sc.querySelector('[data-fn]'),fb=sc.querySelector('[data-fb]');
   if(fd)fd.textContent=p>=1?`${dates[0].slice(0,4)} — ${dates[dates.length-1].slice(0,4)}`:dates[Math.max(0,i)];
   if(fn)fn.textContent=L==='zh'?`${lit} 個地方`:`${lit} places`;
+  if(fb){fb.hidden=reduceMotion();
+    const off=mapS&&mapS.off,x=off?(L==='zh'?'播放':'Play'):(L==='zh'?'暫停':'Pause');if(fb.getAttribute('aria-label')!==x){fb.setAttribute('aria-label',x);fb.innerHTML=`<i>${off?'▶':'❚❚'}</i><em>${x}</em>`}}
 }
-addEventListener('scroll',()=>requestAnimationFrame(mapScroll),{passive:true});
-addEventListener('resize',()=>requestAnimationFrame(mapScroll));
+document.addEventListener('click',e=>{if(!e.target.closest('[data-fb]')||!mapS)return;mapS.off=!mapS.off;mapS.last=0;mapScroll()});
+addEventListener('scroll',mapScroll,{passive:true});
+addEventListener('resize',mapScroll);
 /* 照片和系列卡片滑進畫面時淡入 */
 let revealIO=null;
 function reveal(animate){
@@ -275,7 +294,7 @@ function mapBlock(){
   return `<div class="sechead fsec"><h3 style="font-size:30px">${L==='zh'?'Footprints<small>足跡</small>':'Footprints'}</h3><span class="mono">${L==='zh'?'點一個地方，看那裡的照片':'Pick a place to see its photos'}</span></div>
     <div class="fscroll" data-fscroll style="--steps:${T0.dates.length}"><div class="fstick">
     <div class="fwrap" data-fmap><div class="fmap" style="aspect-ratio:${M.w}/${M.h}"><svg viewBox="0 0 ${M.w} ${M.h}" aria-hidden="true" preserveAspectRatio="none"><path class="land" d="${M.d}"/>${arcs}</svg>${dots}</div>
-      <div class="fdate"><span class="mono" data-fd>${T0.dates[0]}</span><small class="mono" data-fn></small></div><div class="mpop" hidden></div></div>
+      <div class="fdate"><span class="mono" data-fd>${T0.dates[0]}</span><small class="mono" data-fn></small><button class="fbtn" data-fb></button></div><div class="mpop" hidden></div></div>
     </div></div>`;
 }
 function mapPop(btn){

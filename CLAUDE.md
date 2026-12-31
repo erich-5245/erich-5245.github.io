@@ -60,7 +60,7 @@ google190e13b291395c2e.html  Google Search Console 驗證檔，**不能刪**
 - **照片牆**：`layoutMasonry()` 把照片放進最短的欄，最後一張最多裁 15% 讓底部切齊；章節各自一個 `data-mason` 區塊（`data-from` / `data-to`）。
 - **看大圖**：`openLb` / `drawLb`；上一張下一張用 `lbStep(±1)`（照片＋文字滑動，手機可手指拖曳，放開超過 50px 才翻頁）。簡述位置：寬螢幕在右側、筆電在下方、手機貼在照片正下方。
 - **換頁動畫**：View Transitions（`navigate()`），封面從卡片放大到左半邊；`prefers-reduced-motion` 時全部關掉。
-- **足跡地圖**：`mapBlock()` / `mapScroll()`，往下滑時依年月播放，每趟旅程從台灣出發依章節一站接一站畫弧線（`local` 的點例外，不畫線）。
+- **足跡地圖**：`mapBlock()` / `mapScroll()`，滑到地圖才開始，依年月自動循環播放（速度是 `MAP_PLAY` / `MAP_HOLD`），每趟旅程從台灣出發依章節一站接一站畫弧線（`local` 的點例外，不畫線）。
 - 換語言是 `L`（`'zh'|'en'`，存在 localStorage），文字用 `T(obj)` 取。
 
 ## 照片
