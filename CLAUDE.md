@@ -5,10 +5,10 @@ https://erich-5245.github.io （repo：`erich-5245/erich-5245.github.io`，分�
 
 ## 和 Eric 合作的方式
 - **一律用繁體中文回覆**，用詞白話，不要假設他懂程式術語。
-- 他用 **GitHub Desktop** 上線：Summary 寫一句 → Commit to main → Push origin。改完檔案後提醒他做這步，不要自己 push（除非他要求）。
+- 他用 **GitHub Desktop** 上線：Summary 寫一句 → Commit to main → Push origin。改完檔案後提醒他做這步；push 前一定要他說可以。
 - **畫面上看得到的改動（版面、動畫、配色），先做範例給他看**（截圖或錄影），他說好才改正式檔案。
 - 要改的地方不確定（地名、照片在哪拍的），用問的，不要猜著寫進網站。
-- 他不想讓攝影 IG 帳號和真實身分連在一起：**不要在網站放 IG 連結**，也不要建議把網站連結放進那個 IG（除非他自己提）。`content.js` 的 `contact.ig` 維持空字串。
+- 網站不放社群連結，`content.js` 的 `contact.ig` 維持空字串（除非他自己提）。
 
 ## 檔案結構
 ```
@@ -89,7 +89,7 @@ google190e13b291395c2e.html  Google Search Console 驗證檔，**不能刪**
 - Windows 上指令可能是 `py` 而不是 `python`（例如 `py tools/check.py`）。第一次用工具前先 `pip install pillow`（或 `py -m pip install pillow`）。
 - 直接雙擊 `index.html` 就能看大部分功能。
 - `s/` 獨立網頁和換頁網址要用本機伺服器測：`python -m http.server 8000`，開 http://localhost:8000/
-- 改版面要看三種寬度：寬螢幕（1920×1080）、13 吋筆電（1280×800）、手機（390×844，直拿和橫拿）。
+- 改版面要看寬螢幕（1920×1080）、13 吋筆電（1280×800）、手機橫拿（844×390）；手機直拿用 `phone-check` 檢查。
 
 ## 不要做的事
 - 不要刪或改名 `google190e13b291395c2e.html`、`photos/` 裡既有的資料夾和檔名（舊連結和 ALIAS 靠它們）。
@@ -99,5 +99,5 @@ google190e13b291395c2e.html  Google Search Console 驗證檔，**不能刪**
 
 ## 還沒做的
 - 履歷下載按鈕、作品集 PDF（等 Eric 更新履歷）
-- 自訂網域（目前不做，因為攝影 IG 不想跟網站連在一起）
+- 自訂網域（目前不做）
 - 想過但先不做：首頁輪播 → 系列的放大動畫、自訂 404 頁、單張照片分享連結
